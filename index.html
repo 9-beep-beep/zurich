@@ -111,3 +111,26 @@ document.getElementById("guardar").addEventListener("click", () => {
 </script>
 </body>
 </html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const db = supabase.createClient(
+    "https://udzveuknxdvuxeisqzek.supabase.co",
+    "sb_publishable_nKmrHQpZopmQKvk4qTaSbg_7tNYA1NC"
+  );
+
+  const meuFormulario = document.querySelector("form");
+
+  meuFormulario.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const dados = Object.fromEntries(new FormData(e.target));
+    const { error } = await db.from("respostas").insert(dados);
+
+    if (error) {
+      alert("Erro ao enviar. Tente novamente.");
+      console.error(error);
+    } else {
+      alert("Enviado com sucesso!");
+      e.target.reset();
+    }
+  });
+</script>
